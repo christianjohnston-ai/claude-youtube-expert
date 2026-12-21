@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Turn YouTube's best teachers into a Claude Code skill</title>
+<meta name="description" content="The four prompts from the video, each with a Copy button: find the best YouTube teachers in your niche, pick the top three, read what they teach, and turn it into a Claude Code skill.">
+<meta property="og:title" content="Turn YouTube&#x27;s best teachers into a Claude Code skill">
+<meta property="og:description" content="The four prompts from the video, each with a Copy button: find the best YouTube teachers in your niche, pick the top three, read what they teach, and turn it into a Claude Code skill.">
+<meta property="og:image" content="https://christianjohnston-ai.github.io/claude-youtube-expert/assets/board.jpg">
+<meta property="og:url" content="https://christianjohnston-ai.github.io/claude-youtube-expert/">
+<style>:root{--bg:#120D09;--panel:#1D1610;--panel2:#18120C;--line:rgba(255,240,220,.08);--line2:rgba(255,240,220,.15);
+--ink:#F7EEE3;--ink2:#DDD0BF;--dim:#AC9A83;--dim2:#7F6E5B;--acc:#EBA54E;--acc-soft:rgba(235,165,78,.14);
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,ui-serif,serif;
+--mono:ui-monospace,"SF Mono","JetBrains Mono","Roboto Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 520px at 50% -10%,rgba(235,165,78,.10),transparent 60%),var(--bg);color:var(--ink);
+font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+.wrap{max-width:820px;margin:0 auto;padding:22px 16px 48px}
+.phone{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 26px;padding:10px 10px 10px 14px;
+background:var(--panel2);border:1px solid var(--line2);border-radius:12px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.phone .copy{min-height:40px;padding:8px 14px;font-size:13.5px;flex:none}
+@media(min-width:900px){.phone{display:none}.wrap{padding-top:38px}}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(29px,7.4vw,46px);line-height:1.1;text-wrap:balance;margin:12px 0 0}
+h1 .g{color:var(--acc)}
+.lede{color:var(--ink2);font-size:clamp(15.5px,4vw,17.5px);margin:16px 0 0;max-width:64ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.jump a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line2);background:var(--panel2);border-radius:999px;
+padding:9px 15px;min-height:42px;display:inline-flex;align-items:center}
+.jump a.first{background:var(--acc);color:#1B1006;border-color:transparent;font-weight:600}
+.shot{margin:24px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line2);background:var(--panel)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(23px,5.6vw,28px);line-height:1.2;margin:46px 0 0;border-top:1px solid var(--line2);padding-top:22px;scroll-margin-top:12px}
+h2 .pn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 12px 0 0;border-radius:50%;
+background:var(--acc);color:#1B1006;font:700 17px var(--sans);vertical-align:3px}
+h2 .of{display:block;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+h3.sec{font-family:var(--serif);font-weight:600;font-size:20px;margin:30px 0 0}
+.sub{color:var(--dim);font-size:14.5px;margin:8px 0 0}
+.body{color:var(--ink2);font-size:15.5px;margin:12px 0 0;max-width:66ch}
+.endcard{margin:26px 0 0;background:linear-gradient(180deg,rgba(235,165,78,.09),rgba(235,165,78,.03));border:1px solid rgba(235,165,78,.35);border-radius:18px;padding:18px 18px 16px}
+.endcard h2{margin:0;border:0;padding:0;font-size:clamp(21px,5vw,25px)}
+.endcard p{margin:10px 0 0;color:var(--ink);font-size:clamp(15.5px,4vw,17px);line-height:1.55}
+.facts{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 0}
+@media(min-width:640px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* On a laptop the board and "What you'll have" sit side by side, so the outcome is on the first screen there too. */
+@media(min-width:900px){.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.duo .shot,.duo .endcard{margin-top:26px}.duo .facts{grid-template-columns:1fr}}
+.fact{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 13px;min-width:0}
+.fact .k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.fact .v{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+ol.how{margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+ol.how li{counter-increment:s;position:relative;padding:12px 14px 12px 48px;margin:10px 0 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--ink2);font-size:15px}
+ol.how li::before{content:counter(s);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-family:var(--mono);font-size:12.5px;display:flex;align-items:center;justify-content:center}
+ul.list{margin:12px 0 0;padding:0 0 0 20px;color:var(--ink2);font-size:15.5px}
+ul.list li{margin:8px 0 0}
+ul.list li::marker{color:var(--acc)}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+.fillbox{margin:18px 0 0;background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:16px}
+.fillbox h3{margin:0;font-size:16px;font-weight:600;color:var(--ink)}
+.fillbox p{margin:6px 0 0;font-size:14px;color:var(--dim)}
+.fields{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 0}
+@media(min-width:640px){.fields{grid-template-columns:1fr 1fr}}
+.fields label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.fields input{display:block;width:100%;margin:6px 0 0;padding:11px 13px;min-height:46px;font:16px var(--sans);color:var(--ink);
+background:var(--bg);border:1px solid var(--line2);border-radius:10px}
+.fields input::placeholder{color:var(--dim2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;font-size:13px;color:var(--dim)}
+mark{font:inherit;border-radius:4px;padding:0 3px}
+mark.fill{background:#F6C76E;color:#1B1006;font-weight:600}
+mark.fill.set{background:#CBE7B4;color:#102006}
+mark.auto{background:transparent;color:var(--acc);border:1px dashed rgba(235,165,78,.6)}
+.said{margin:14px 0 0;border-left:3px solid var(--acc);padding:2px 0 2px 16px;color:var(--ink);font-family:var(--serif);font-size:clamp(16.5px,4.3vw,19px);line-height:1.5}
+.said .k{display:block;font:600 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 4px}
+.promptwrap{margin:16px 0 0;background:var(--panel);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.promptbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 15px;background:rgba(24,18,12,.96);border-bottom:1px solid var(--line)}
+.promptbar .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.copy{font:600 14px var(--sans);color:#1B1006;background:var(--acc);border:0;border-radius:10px;padding:10px 16px;min-height:44px;min-width:76px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.copy.ok{background:#fff}
+pre{margin:0;font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+pre.prompt{padding:18px;font-size:13px;line-height:1.7;color:var(--ink2);max-height:70vh;overflow:auto}
+details.screen{margin:12px 0 0;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.screen summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink);font-weight:600}
+details.screen summary::-webkit-details-marker{display:none}
+details.screen summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font:700 15px var(--mono)}
+details.screen[open] summary::before{content:"-"}
+details.screen[open]{padding-bottom:14px}
+details.screen .sub{margin:0}
+.after{margin:14px 0 0;border:1px dashed var(--line2);border-radius:14px;padding:14px 16px;background:var(--panel2)}
+.label2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.after p{margin:8px 0 0;font-size:14.5px;color:var(--ink2)}
+.after .took{color:var(--acc);font-weight:600;font-size:14px}
+pre.excerpt{margin:10px 0 0;padding:12px 13px;font-size:12.5px;line-height:1.65;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+pre.tall{max-height:62vh;overflow:auto}
+.example{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2)}
+.btn2{display:inline-flex;align-items:center;min-height:46px;margin:16px 0 0;padding:10px 16px;border-radius:12px;border:1px solid rgba(235,165,78,.5);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--acc-soft)}
+.trouble h3{font-size:16px;margin:24px 0 0;color:var(--ink);font-weight:600;line-height:1.45}
+.trouble h3 code{font-size:.9em;color:#FFD9A6;background:rgba(235,165,78,.12);border-color:rgba(235,165,78,.3)}
+.trouble p{margin:6px 0 0;color:var(--ink2);font-size:15px;max-width:66ch}
+a{color:var(--acc)}
+footer{margin:46px 0 0;color:var(--dim2);font-size:12.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+footer .by{color:var(--dim);font-size:13.5px}
+.slot{background:#FFE45C;color:#191500;border:2px dashed #7A6400;border-radius:7px;padding:1px 6px;font:600 12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+div.slot{display:block;margin:10px 0 0;padding:10px 12px}
+.ribbon{position:sticky;top:0;z-index:9;background:#FFE45C;color:#191500;font:700 12px/1.4 var(--mono);text-align:center;padding:7px 10px;border-bottom:2px dashed #7A6400}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="phone"><span>Open this on your computer, or send it to yourself. The prompts run in Claude Code there.</span><button class="copy" data-copy="url" type="button">Copy link</button></div>
+
+<div class="eyebrow">Free · the YOUTUBE prompts</div>
+<h1>Turn YouTube's best teachers into <span class="g">a Claude Code skill</span></h1>
+<p class="lede">These are the four prompts from my video. Run them in order in Claude Code and you end up with a skill built from what the three best YouTube teachers in your niche actually teach. Every prompt has a Copy button.</p>
+<nav class="jump" aria-label="Jump to">
+<a class="first" href="#prompt-1">Start with prompt 1</a>
+<a href="#result">See a real result</a>
+<a href="#breaks">If something breaks</a>
+</nav>
+<div class="duo">
+<figure class="shot"><img src="assets/board.jpg" alt="The four-step board from the video: prompts 1, 2 and 3 checked off, prompt 4 lit up." width="900" height="604" decoding="async" onerror="this.parentNode.style.display='none'"></figure>
+
+<section class="endcard" id="end">
+<h2>What you'll have at the end</h2>
+<p>A skill folder that makes any Claude Code session an expert in your niche. It's built from the videos of the top 3 YouTube teachers in it: what they believe, their step-by-step methods, their rules and the mistakes they warn about.</p>
+<div class="facts">
+<div class="fact"><div class="k">Time</div><div class="v">About 45 minutes in my test, most of it waiting on sub-agents and downloads</div></div>
+<div class="fact"><div class="k">Cost</div><div class="v">Nothing on top of your Claude plan, but it's heavy: the sub-agents read about 60 transcripts. On Pro you may hit your usage limit during prompt 3. yt-dlp, the tool that downloads the transcripts, is free.</div></div>
+<div class="fact"><div class="k">Where it goes</div><div class="v"><code>~/.claude/skills/&lt;niche&gt;-expert/</code> on your computer, so every project can use it.</div></div>
+</div>
+</section>
+</div>
+
+<h2 id="before">Before you start</h2>
+<ul class="list">
+<li>Claude Code on a paid Claude plan (Pro or Max).</li>
+<li>One empty folder. Run all four prompts there, in order. One Claude Code session is fine, or a new one for each prompt.</li>
+<li>Your niche and your goal. They go in the yellow <mark class="fill">[BRACKETS]</mark>. Type them in the two boxes below and every prompt fills them in for you.</li>
+<li>Nothing else to install. Prompts 2 and 3 install yt-dlp (the free tool that downloads YouTube transcripts) if it's missing.</li>
+</ul>
+<ol class="how">
+<li>Make an empty folder and open Claude Code in it: <code>mkdir my-expert &amp;&amp; cd my-expert &amp;&amp; claude</code></li>
+<li>Copy prompt 1, paste it in and press Enter. Wait until it says it saved experts.md.</li>
+<li>Do prompts 2, 3 and 4 the same way, in the same folder.</li>
+</ol>
+<div class="fillbox" id="fill">
+<h3>Your niche and goal</h3>
+<p>Type them once and every prompt below fills them in. Leave them empty to copy the prompts exactly as they are.</p>
+<div class="fields">
+<div><label for="fill-niche">Your niche</label><input id="fill-niche" data-fill="niche" type="text" autocomplete="off" placeholder="Instagram Reels growth"></div>
+<div><label for="fill-goal">Your goal</label><input id="fill-goal" data-fill="goal" type="text" autocomplete="off" placeholder="get my first 10,000 followers"></div>
+</div>
+<div class="legend"><span><mark class="fill">[ ]</mark> Yellow: you fill it in (the boxes above do it for you).</span><span><mark class="auto">[ ]</mark> Outlined: Claude Code fills it in by itself, so leave it.</span></div>
+</div>
+
+<h2 id="prompt-1"><span class="of">Prompt 1 of 4</span><span class="pn">1</span>Find the experts</h2>
+<p class="said"><span class="k">From the video</span>"Your AI is going to find all of the experts in your domain."</p>
+<div class="promptwrap"><div class="promptbar"><span class="label">Prompt 1 · Full prompt</span><button class="copy" data-copy="p1-full" type="button">Copy</button></div><pre class="prompt" id="p1-full">I want to become an expert in <mark class="fill" data-k="niche" data-o="[YOUR NICHE]">[YOUR NICHE]</mark>. My goal: <mark class="fill" data-k="goal" data-o="[WHAT YOU WANT TO BE ABLE TO DO]">[WHAT YOU WANT TO BE ABLE TO DO]</mark>.
+
+Find the 10 YouTube creators who teach this best. Search YouTube and the web (Reddit threads, "best channels for ..." lists, podcasts they appear on) so you find the people practitioners actually recommend, not just the biggest channels.
+
+Only include someone if they show real results of their own: a business they run, clients, numbers, a portfolio. Skip pure commentators and channels that only repost other people's ideas.
+
+For each creator give me:
+- Name and channel link (the @handle URL)
+- Subscribers and roughly how many videos
+- What they teach, in one line
+- Proof they have done it themselves
+- How often they still post, and their most recent upload date
+
+Save the list to experts.md in this folder, best first.</pre></div>
+<details class="screen"><summary>The exact one from the video</summary>
+<p class="sub">Shorter, same steps. Use this one if you screenshotted the video and want the same words.</p>
+<div class="promptwrap"><div class="promptbar"><span class="label">Prompt 1 · From the video</span><button class="copy" data-copy="p1-screen" type="button">Copy</button></div><pre class="prompt" id="p1-screen">I want to master <mark class="fill" data-k="niche" data-o="[YOUR NICHE]">[YOUR NICHE]</mark>. Search YouTube and the web for the 10 creators who teach it best: people with real results, not just views. For each one, give me the channel link, subscribers, what they teach, proof they've done it themselves, and how often they still post. Save the list to experts.md.</pre></div>
+</details>
+<div class="after"><div class="label2">What you should see after</div>
+<p>A file called experts.md in your folder: 10 creators, best first, each with their channel link, what they teach, their proof and when they last posted.</p>
+<pre class="excerpt">- **Channel:** https://www.youtube.com/@heyDominik
+- **Size:** 232K subscribers, about 540 videos
+- **Teaches:** No-hype Instagram content systems (Reels, the algorithm, offers) that turn Instagram into a revenue channel for coaches, consultants and experts.</pre>
+<p class="took">Took 14 minutes (5 in a second run) in my test.</p></div>
+<h2 id="prompt-2"><span class="of">Prompt 2 of 4</span><span class="pn">2</span>Pick the top three</h2>
+<p class="said"><span class="k">From the video</span>"The AI is going to do a deep analysis on these different creators and pick the top three so that you can accomplish your goals."</p>
+<div class="promptwrap"><div class="promptbar"><span class="label">Prompt 2 · Full prompt</span><button class="copy" data-copy="p2-full" type="button">Copy</button></div><pre class="prompt" id="p2-full">Read experts.md. My goal is: <mark class="fill" data-k="goal" data-o="[YOUR GOAL]">[YOUR GOAL]</mark>.
+
+Do a deep analysis of every creator on the list:
+1. Use yt-dlp to list each channel's videos with titles and view counts, newest first (install yt-dlp with pip or brew if it is missing). Example: yt-dlp --flat-playlist --print "%(view_count)s views | %(title)s | %(url)s" "https://www.youtube.com/@HANDLE/videos"
+2. Look at what they actually teach: their most viewed videos and their last 20 uploads.
+3. Score each creator from 1 to 10 on:
+   - Proof: do they show real results of their own?
+   - Teaching: step-by-step and specific, or vague motivation?
+   - Current: is it still true today?
+   - Fit: how directly does it help with my goal?
+4. Pick the top 3. For each, write why they made it and which 20 videos are most worth studying for my goal (title and link).
+
+Save the result to top3.md.</pre></div>
+<details class="screen"><summary>The exact one from the video</summary>
+<p class="sub">Shorter, same steps. Use this one if you screenshotted the video and want the same words.</p>
+<div class="promptwrap"><div class="promptbar"><span class="label">Prompt 2 · From the video</span><button class="copy" data-copy="p2-screen" type="button">Copy</button></div><pre class="prompt" id="p2-screen">Read experts.md. My goal is <mark class="fill" data-k="goal" data-o="[YOUR GOAL]">[YOUR GOAL]</mark>. Do a deep analysis of every creator: use yt-dlp (install it if missing) to list their videos, then score each creator on proof of results, step-by-step teaching, how current it is and fit with my goal. Pick the top 3, explain why, list each one's 20 most useful videos, and save it to top3.md.</pre></div>
+</details>
+<div class="after"><div class="label2">What you should see after</div>
+<p>top3.md: the three it picked, why each one made it, and the 20 videos of theirs most worth studying for your goal, with links.</p>
+<pre class="excerpt">| 1 | **heyDominik** | 8 | 9 | 9 | 10 | **36** | All 20 recent uploads are about Instagram, and several are about getting clients, e.g. "I Studied 1,139 Instagram Accounts, These Get REAL Clients" and "This Boring Instagram Plan Can Scale Her to $78K/m". Descriptions have chapters that walk through real profiles. Most-viewed: "I Studied 1,000 Hooks..." (910K). Weakness: lots of algorithm-news videos, and many titles from 2020-22 are outdated. |
+| 2 | **Brock Johnson (Build Your Tribe)** | 8 | 8 | 10 | 9 | **35** | All 20 recent uploads are about Instagram and Reels: format vs. hook tests from his own account, Trial Reels methods, ManyChat DMs, SEO. Includes "Best Instagram Marketing Strategy For Small Business 2026" and a 3h55m masterclass (Nov 2026). Weakness: clickbait titles, some AI-tool and guest filler. |
+| 3 | **Kallaway** | 8 | 10 | 8 | 7 | **33** | The most-viewed teaching on the list: storytelling (3.2M), algorithms (1.4M), hooks (1.3M, 930K). Each video gives a named, step-by-step framework. Recent uploads drift toward personal brands and AI, and he covers every platform, not just Instagram. |</pre>
+<p class="took">Took 4 minutes in my test.</p></div>
+<h2 id="prompt-3"><span class="of">Prompt 3 of 4</span><span class="pn">3</span>A team of sub-agents studies each channel</h2>
+<p class="said"><span class="k">From the video</span>"This prompt will make your AI deploy a team of sub agents who will go analyze and watch each one of these channels and condense all of the learnings into their respective documents."</p>
+<div class="promptwrap"><div class="promptbar"><span class="label">Prompt 3 · Full prompt</span><button class="copy" data-copy="p3-full" type="button">Copy</button></div><pre class="prompt" id="p3-full">Read top3.md. First download the transcripts yourself, then launch the sub-agents.
+
+1. For each creator in top3.md, take the 20 videos it lists (if it lists none, pick the 20 most useful for my goal from the channel's video list).
+2. Download their English transcripts without the video, with yt-dlp (install it if missing). Go slowly, because YouTube blocks fast downloads: one creator after another, one video at a time, never two downloads at once:
+   yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs en --sub-format vtt --sleep-subtitles 8 --sleep-requests 2 -o "transcripts/<mark class="auto">[CREATOR]</mark>/%(title)s.%(ext)s" "VIDEO_URL"
+   If yt-dlp says "HTTP Error 429: Too Many Requests", stop downloading at once (retrying makes the block last longer), keep what you have, and tell me which videos are missing. I can ask you to fetch them in a few hours.
+3. Then launch one sub-agent per creator, all running at the same time. Each sub-agent reads every transcript of its creator in full.
+4. Each sub-agent writes research/<mark class="auto">[CREATOR]</mark>.md with:
+   - Their core principles (what they believe and why)
+   - Their step-by-step frameworks and processes, in order
+   - Their rules of thumb, numbers and checklists
+   - The mistakes they warn about
+   - Real examples and case studies they give
+   - Where they disagree with common advice
+   Only what they actually teach. No filler, nothing invented, no generic advice.
+
+When all three are done, tell me what each file covers in two lines.</pre></div>
+<details class="screen"><summary>The exact one from the video</summary>
+<p class="sub">Shorter, same steps. Use this one if you screenshotted the video and want the same words. Careful with this one: it downloads all the transcripts at once, and YouTube blocked my test run for hours when I did that. The full version above downloads slowly to avoid it.</p>
+<div class="promptwrap"><div class="promptbar"><span class="label">Prompt 3 · From the video</span><button class="copy" data-copy="p3-screen" type="button">Copy</button></div><pre class="prompt" id="p3-screen">Read top3.md. Launch one sub-agent per creator, all at the same time. Each one uses yt-dlp to download the English transcripts (no video) of that creator's 20 most useful videos, studies them, and writes research/<mark class="auto">[creator]</mark>.md: their principles, step-by-step frameworks, rules, mistakes to avoid and real examples. Only what they actually teach.</pre></div>
+</details>
+<div class="after"><div class="label2">What you should see after</div>
+<p>A research folder with one file per creator (their principles, frameworks, rules, mistakes and examples) and a transcripts folder with what it downloaded. It ends with two lines on what each file covers. In my test YouTube blocked the downloads partway through (see If something breaks), and the research still came out of 48 of the 60 videos.</p>
+<pre class="excerpt">1. **Three algorithm stages** [#18]:
+   - **Stage 1, "No data":** views are flat and non-follower reach is low. This also happens to experienced creators who post inconsistently, which he calls "algorithm Alzheimer's". He cites Mosseri: if you don't post for a month or two, Instagram deletes data and it takes a while to ramp back up.
+   - **Stage 2, "Confused":** results swing up and down and feel random because the content is all over the place.</pre>
+<p class="took">Took 17 minutes in my test.</p></div>
+<h2 id="prompt-4"><span class="of">Prompt 4 of 4</span><span class="pn">4</span>Turn it into a skill</h2>
+<p class="said"><span class="k">From the video</span>"It forces the AI to condense all of that knowledge and all of those learnings into what's called a skill so that future AI agents can become a domain expert in whatever your niche is."</p>
+<div class="promptwrap"><div class="promptbar"><span class="label">Prompt 4 · Full prompt</span><button class="copy" data-copy="p4-full" type="button">Copy</button></div><pre class="prompt" id="p4-full">Read every file in research/. Condense all of it into one Claude Code skill so that any future agent becomes an expert in <mark class="fill" data-k="niche" data-o="[YOUR NICHE]">[YOUR NICHE]</mark>.
+
+Create ~/.claude/skills/<mark class="auto">[niche]</mark>-expert/SKILL.md (personal skills work in every project) starting with this header:
+---
+name: <mark class="auto">[niche]</mark>-expert
+description: <mark class="auto">[one or two sentences: what this skill knows and exactly when an agent should use it]</mark>
+---
+
+In SKILL.md:
+1. Core principles: what the experts agree on, in plain words.
+2. Playbooks: step-by-step processes an agent can follow for the most common tasks in <mark class="fill" data-k="niche" data-o="[YOUR NICHE]">[YOUR NICHE]</mark>.
+3. Rules and checklists: the numbers, thresholds and do/don't lists.
+4. Mistakes to avoid.
+5. Where the experts disagree, and when each approach fits.
+
+Keep SKILL.md under 500 lines. Put long detail (full frameworks, examples, each expert's notes) in reference files in the same folder and link them from SKILL.md.
+
+When you are done, show me the skill's description and the list of files you created.</pre></div>
+<details class="screen"><summary>The exact one from the video</summary>
+<p class="sub">Shorter, same steps. Use this one if you screenshotted the video and want the same words.</p>
+<div class="promptwrap"><div class="promptbar"><span class="label">Prompt 4 · From the video</span><button class="copy" data-copy="p4-screen" type="button">Copy</button></div><pre class="prompt" id="p4-screen">Read everything in research/. Condense it into one Claude Code skill at ~/.claude/skills/<mark class="auto">[niche]</mark>-expert/SKILL.md with a name and a description of when to use it. Merge what the experts agree on, note where they disagree, and turn it into principles, playbooks and checklists an agent can follow. Put long detail in reference files beside it.</pre></div>
+</details>
+<div class="after"><div class="label2">What you should see after</div>
+<p>Your skill in <code>~/.claude/skills/&lt;niche&gt;-expert/</code>: a SKILL.md under 500 lines with reference files beside it. It shows you the skill's description and the files it made.</p>
+<pre class="excerpt">description: Expert playbook, condensed from heyDominik, Brock Johnson and Kallaway, for growing a business or creator Instagram account with Reels that turn viewers into followers, leads and customers, covering niche, profile, ideas, hooks, scripts, trial Reels, metrics and DM/Story funnels. Use it whenever an agent plans, writes, critiques, diagnoses or measures Instagram Reels, profiles, Stories or Instagram lead funnels.
+
+Files: SKILL.md (245 lines), 6 reference files (hooks and scripting, ideas and formats, algorithm and metrics, funnel and selling, production, case studies) and 3 expert notes files with video citations.</pre>
+<p class="took">Took 7 minutes in my test.</p></div>
+
+<h2 id="result">A real result</h2>
+<p class="body">I ran all four prompts end to end for one niche, Instagram Reels growth. This is what came out.</p>
+<div class="example"><div class="label2">The three teachers it picked</div>
+<ul class="list"><li><a href="https://www.youtube.com/@heyDominik">heyDominik (Dominik Rieger)</a></li><li><a href="https://www.youtube.com/@BuildYourTribePodcast">Brock Johnson (Build Your Tribe)</a></li><li><a href="https://www.youtube.com/@kallawaymarketing">Kallaway</a></li></ul></div>
+<div class="example"><div class="label2">The skill folder it made</div>
+<pre class="excerpt">instagram-reels-growth-expert/
+  SKILL.md                                  245 lines
+  reference/hooks-and-scripting.md          178 lines
+  reference/ideas-and-formats.md            157 lines
+  reference/algorithm-metrics-trial-reels.md 148 lines
+  reference/funnel-profile-selling.md       134 lines
+  reference/production-and-workflow.md       85 lines
+  reference/case-studies.md                  82 lines
+  experts/heyDominik.md                     507 lines
+  experts/BrockJohnson.md                   606 lines
+  experts/Kallaway.md                       719 lines</pre></div>
+<div class="example"><div class="label2">The first screen of its SKILL.md</div>
+<pre class="excerpt tall">---
+name: instagram-reels-growth-expert
+description: Expert playbook, condensed from heyDominik, Brock Johnson and Kallaway, for growing a business or creator Instagram account with Reels that turn viewers into followers, leads and customers, covering niche, profile, ideas, hooks, scripts, trial Reels, metrics and DM/Story funnels. Use it whenever an agent plans, writes, critiques, diagnoses or measures Instagram Reels, profiles, Stories or Instagram lead funnels.
+---
+
+# Instagram Reels Growth Expert
+
+Condensed from three experts' research notes (video transcripts, 2025-2026):
+- **heyDominik** (Dominik Rieger): 20 videos. Data from client accounts; business results first.
+- **Brock Johnson** (Build Your Tribe): 8 of 20 videos (the rest couldn't be downloaded). Volume, format, Stories, DM automation.
+- **Kallaway** (Kane Kallaway): 20 videos. Ideas, hook psychology, storytelling, view-to-buyer funnel.
+
+Tags: **[D]** = heyDominik, **[B]** = Brock, **[K]** = Kallaway. Every number is the expert's own claim or estimate, not an Instagram figure. Platform details (caps, signals, features) change, so label them "as of the source" when you advise.
+
+**Reference files (load when the task needs depth):**
+- [reference/hooks-and-scripting.md](reference/hooks-and-scripting.md): every hook formula, lock-in zone, story loops, script structures, edit checks
+- [reference/ideas-and-formats.md](reference/ideas-and-formats.md): outlier research, idea expansion, packaging angles, format lists, ready-made Reel recipes
+- [reference/algorithm-metrics-trial-reels.md](reference/algorithm-metrics-trial-reels.md): how distribution works, benchmarks, retention-graph fixes, account diagnosis, the full trial Reels systems
+- [reference/funnel-profile-selling.md](reference/funnel-profile-selling.md): strategy choice, profile setup, CTAs, DM automation, Stories, offers, money games
+- [reference/production-and-workflow.md](reference/production-and-workflow.md): batching, filming, editing, AI, repurposing, scheduling
+- [reference/case-studies.md](reference/case-studies.md): real examples with numbers, grouped by lesson
+- Original notes by expert, with video citations: [experts/heyDominik.md](experts/heyDominik.md), [experts/BrockJohnson.md](experts/BrockJohnson.md), [experts/Kallaway.md](experts/Kallaway.md)
+
+---
+
+## 1. Core principles (what all three agree on)
+
+1. **Customers matter more than views.** Views from people who will never buy are "empty calories" [K]. One Reel with 1.7M views brought 20 followers; one with 4,000 views brought $6,000 [D]. You need zero followers to make money, and Instagram doesn't pay you for followers [B]. Judge content by followers, leads and sales per 1,000 views.
+2. **Start from the offer and the buyer.** Know what you sell and to whom, and build the content strategy from that [D][K]. Brand deals, low-ticket products, high-ticket services and physical products each need a different approach [D][K].
+3. **Niche on WHO, stay broad on WHAT inside that "room".** A niche is a specific person plus the problems they have, not an industry ("fitness is an industry, not a niche") [B]. Cover many topics for that one person [D]. People follow you for one main reason [B]. Mixed topics give the algorithm mixed signals, so reach becomes random [D][K].
+4. **The algorithm learns from who reacts.** It reads each Reel (speech, on-screen text, objects in frame, caption) and tests it on a small sample, mostly non-followers. Around 200 people per round, then 2K → 20K → 200K if they react well [K]. Each Reel is judged on its own, so a flop tells you little [D]. Serve the audience and the algorithm follows [B].
+5. **Clarity first, then curiosity.** In the first ½-2 seconds the viewer must know what the video is about and who it's for, then have a question they want answered [D][K][B]. The visual is read before the words [B][K].
+6. **Align every part of the hook.** The visual, on-screen text, spoken words (and first line of the caption) must tell the same story to the same person [D][K]. Kallaway says business owners get this wrong "every time".
+7. **Retention decides reach.** Skip rate → holding viewers past ~5-10 seconds → watch time → shares. Likes push to followers; shares push to non-followers (Mosseri, cited by [D][B]). Curiosity drives retention, not camera quality or trending audio [B].
+8. **Use data over gut, and borrow structure, not scripts.** Find outliers (a video doing ~5x the creator's usual views), take the topic and hook structure, and add your own opinion, experience and format [D][K][B]. Copying 80% of someone's Reel makes you a clone [K][D].
+9. **Your own take must be original; the format doesn't have to be.** Proven topics and formats are fine. The insight, opinion and experience must be yours. AI-level, generic advice has no value [D][K][B].
+10. **Repeat winning formats.** You'll get bored of a format long before your audience does [B][K]. Turn winners into series or "pillars" [D].
+11. **Volume and consistency compound. Judge in batches, over months.** Quantity builds quality [B]. Post 30-50 Reels before judging anything [D]. Expect 6-12 months of steady work before real money [K]. Most people fail because they quit [B][K].
+12. **Trust comes from a person, proof and experience.** People buy from people. Use a face for services and info products [K][B]. Show proof and real experience instead of credentials [K][B][D].
+13. **Every Reel should lead somewhere.** Give a next step that fits the Reel's topic: a keyword comment that triggers a DM with a resource, a lead magnet, Stories or a binge-worthy profile [K][B][D]. Email or DM is where sales close.</pre></div>
+<a class="btn2" href="https://github.com/christianjohnston-ai/claude-youtube-expert/tree/main/examples/instagram-reels-growth-expert">See the whole example on GitHub: the skill, experts.md, top3.md and the three research files</a>
+<h3 class="sec">Did it work?</h3>
+<p class="body">Open Claude Code in any other folder and ask it something about your niche. It loads your skill before it answers. Here's what that looked like in my test:</p>
+<pre class="excerpt">Q: I post 3 Reels a week for my dental clinic and get under 500 views. What should I change first?
+
+Start with what your Reels are about and who they're for, not how often you post. Three a week is enough to grow, so volume isn't your problem. Most likely the content isn't aimed at one specific patient.
+
+First, change how you measure success. A local clinic doesn't need 100,000 views. It needs people within driving distance who book. 500 views from your town can beat 50,000 from around the world. So count new-patient enquiries per Reel as well as views.</pre>
+
+<h2 id="breaks">If something breaks</h2>
+<p class="body">The first ones are the exact errors from my test run. The rest are what people usually ask.</p>
+<div class="trouble">
+<h3><code>ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests</code></h3>
+<p>YouTube is blocking caption downloads from your internet connection because they came too fast. Stop all downloads right away: retrying keeps the block going (mine lasted more than 3 hours). Let Claude write the research from the transcripts it already has, then ask it to fetch the missing videos a few hours later. A different network, like a phone hotspot, also gets around it.</p>
+<h3><code>API Error: 400 The following domains are not accessible to our user agent: ['reddit.com']</code></h3>
+<p>Claude Code can't read Reddit. It finds the experts through other sources instead. Nothing to do.</p>
+<h3><code>WARNING: [youtube] No supported JavaScript runtime could be found.</code></h3>
+<p>A warning, not an error: downloads still worked in my test. If downloads start failing, install deno (brew install deno on a Mac) and run the prompt again.</p>
+<h3><code>Deprecated Feature: Support for Python version 3.10 has been deprecated.</code></h3>
+<p>Your Python is old. It still worked. On a Mac, brew install yt-dlp gives you a version on a newer Python.</p>
+<h3><code>Sign in to confirm you're not a bot</code></h3>
+<p>YouTube wants yt-dlp to prove it's a person. Tell Claude Code: <code>use yt-dlp with --cookies-from-browser chrome</code> (or <code>safari</code>, or whichever browser you're signed in to YouTube with).</p>
+<h3>A video has no English subtitles</h3>
+<p>It gets skipped. That's fine: the other videos from that creator cover it.</p>
+<h3>Prompt 3 is slow or hits your usage limit</h3>
+<p>It reads about 60 transcripts with three sub-agents at once. Run it one creator at a time: add <code>Do only the first creator in top3.md.</code> to the end of the prompt, then run it again for the second and the third.</p>
+<h3>Claude says it can't watch videos</h3>
+<p>Right. It reads them instead: yt-dlp downloads each video's transcript and Claude reads every word of it. That's how the whole method works.</p>
+</div>
+
+<h2 id="next">Next</h2>
+<ul class="list">
+<li>Run it again for a second niche, in a new empty folder. Each run adds one more skill folder, and Claude Code picks the right one by its description, so they stack.</li>
+<li>To change a skill later, open Claude Code and ask it to edit that SKILL.md. It's a plain text file.</li>
+</ul>
+
+<footer><span class="by">Made by Christian Johnston (@christianjohnston.ai). Checked December 20, 2026.</span><br>
+Free to use and change.<br>
+Not affiliated with or endorsed by Anthropic or YouTube. Claude and Claude Code are products of Anthropic.<br>
+Also on GitHub: <a href="https://github.com/christianjohnston-ai/claude-youtube-expert">github.com/christianjohnston-ai/claude-youtube-expert</a>.</footer>
+</main>
+<script>
+(function(){
+  var PAGE="https://christianjohnston-ai.github.io/claude-youtube-expert/";
+  function flash(btn,label){
+    var o=btn.getAttribute('data-label');if(!o){o=btn.textContent;btn.setAttribute('data-label',o)}
+    btn.textContent=label;btn.classList.add('ok');
+    setTimeout(function(){btn.textContent=o;btn.classList.remove('ok')},1800);
+  }
+  function fallback(text){
+    var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');
+    t.style.position='fixed';t.style.top='-1000px';t.style.opacity='0';
+    document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);return ok;
+  }
+  function failed(btn,el){
+    if(el){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+    flash(btn,'Selected: copy it');
+  }
+  function copy(btn){
+    var id=btn.getAttribute('data-copy');var el=id==='url'?null:document.getElementById(id);
+    var text=el?el.textContent:PAGE;
+    function viaFallback(){if(fallback(text)){flash(btn,'Copied')}else{failed(btn,el)}}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){flash(btn,'Copied')},viaFallback)}
+    else{viaFallback()}
+  }
+  var bs=document.querySelectorAll('[data-copy]');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){copy(this)})}
+  function fill(key,value){
+    var v=value.replace(/\s+/g,' ').trim();
+    var ms=document.querySelectorAll('mark[data-k="'+key+'"]');
+    for(var j=0;j<ms.length;j++){ms[j].textContent=v||ms[j].getAttribute('data-o');ms[j].classList.toggle('set',!!v)}
+  }
+  var ins=document.querySelectorAll('input[data-fill]');
+  for(var k=0;k<ins.length;k++){
+    ins[k].addEventListener('input',function(){fill(this.getAttribute('data-fill'),this.value)});
+    if(ins[k].value){fill(ins[k].getAttribute('data-fill'),ins[k].value)}
+  }
+})();
+</script>
+</body>
+</html>
